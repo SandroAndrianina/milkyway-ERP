@@ -3,16 +3,16 @@
 <?= $this->section('content') ?>
 <main class="flex-1 flex flex-col relative w-full overflow-x-hidden">
     <!-- TopAppBar -->
-    <header class="bg-surface dark:bg-surface-dim w-full h-20 sticky top-0 z-40 border-b border-outline-variant flex justify-between items-center px-margin-desktop ml-auto">
+    <header class="bg-surface w-full h-20 sticky top-0 z-40 flex justify-between items-center px-margin-desktop ml-auto">
         <div class="flex items-center gap-4">
             <h2 class="font-headline-sm text-headline-sm font-semibold text-primary">État des stocks</h2>
         </div>
         <div class="flex items-center gap-6">
-            <div class="flex items-center gap-4">
-                <button class="w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors flex items-center justify-center text-on-surface-variant focus:ring-2 focus:ring-primary">
+            <div class="flex items-center gap-3">
+                <button class="w-11 h-11 rounded-full bg-white hover:bg-surface-container transition-colors flex items-center justify-center text-primary">
                     <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
                 </button>
-                <button class="w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors flex items-center justify-center text-on-surface-variant focus:ring-2 focus:ring-primary">
+                <button class="w-11 h-11 rounded-full bg-white hover:bg-surface-container transition-colors flex items-center justify-center text-primary">
                     <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
                 </button>
             </div>
@@ -20,9 +20,9 @@
     </header>
 
     <!-- Contenu -->
-    <div class="p-margin-desktop flex-1">
+    <div class="p-margin-desktop pt-4 flex-1">
         <div class="max-w-7xl mx-auto">
-            <!-- Page Title -->
+            <!-- Titre de page -->
             <div class="mb-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 class="font-display-lg text-display-lg text-on-background mb-1">Aperçu du Stock</h1>
@@ -31,13 +31,13 @@
             </div>
 
             <!-- Carte Valeur Totale (masquée pour le rôle stocks) -->
-            <div id="valeur-totale-card" class="bg-primary text-on-primary rounded-xl p-md mb-6 border border-primary-container shadow-[0_4px_24px_rgba(8,67,101,0.15)] flex items-center justify-between">
+            <div id="valeur-totale-card" class="bg-brand text-on-brand rounded-3xl p-md mb-6 shadow-sm flex items-center justify-between">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-on-primary/10 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-on-brand/10 flex items-center justify-center">
                         <span class="material-symbols-outlined text-[32px]">payments</span>
                     </div>
                     <div>
-                        <p class="font-label-md text-label-md text-primary-fixed-dim uppercase tracking-wider">Valeur Totale du Stock</p>
+                        <p class="font-label-md text-label-md text-on-brand/70 uppercase tracking-wider">Valeur Totale du Stock</p>
                         <h3 class="font-display-lg text-display-lg font-bold" id="valeur-totale">0 Ar</h3>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
             </div>
 
             <!-- Graphique (Chart.js) -->
-            <div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest shadow mb-6">
+            <div class="bg-surface-container-lowest rounded-3xl p-md shadow-sm mb-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
                     <h3 class="font-headline-sm text-headline-sm text-on-background flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary">bar_chart</span>
@@ -55,15 +55,15 @@
                     </h3>
                     <div class="flex items-center gap-3">
                         <!-- Toggle Financier / Quantité (masqué pour stocks) -->
-                        <div class="flex p-1 bg-surface-container-low rounded-lg" id="toggle-mode-group">
-                            <button class="toggle-mode-btn px-3 py-1.5 rounded-md text-xs font-label-md bg-primary text-on-primary shadow-sm transition-all" data-mode="quantite">
+                        <div class="flex p-1 bg-surface-container rounded-full" id="toggle-mode-group">
+                            <button class="toggle-mode-btn px-4 py-1.5 rounded-full text-xs font-label-md bg-primary text-on-primary shadow-sm transition-all" data-mode="quantite">
                                 Quantité
                             </button>
-                            <button class="toggle-mode-btn px-3 py-1.5 rounded-md text-xs font-label-md text-on-surface-variant hover:bg-surface-container-low transition-all" data-mode="financier">
+                            <button class="toggle-mode-btn px-4 py-1.5 rounded-full text-xs font-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" data-mode="financier">
                                 Financier (Ar)
                             </button>
                         </div>
-                        <button class="text-primary border border-outline-variant hover:bg-primary-container/10 transition-colors rounded px-3 py-1 flex items-center gap-1 font-label-md text-label-md" id="export-chart-btn">
+                        <button class="text-primary bg-surface-container hover:bg-surface-container-high transition-colors rounded-full px-4 py-2 flex items-center gap-1 font-label-md text-label-md" id="export-chart-btn">
                             <span class="material-symbols-outlined text-[18px]">file_download</span>
                             Exporter
                         </button>
@@ -73,13 +73,13 @@
             </div>
 
             <!-- Tableau -->
-            <div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow overflow-hidden">
-                <div class="p-md border-b border-surface-variant flex items-center justify-between bg-surface-bright">
+            <div class="bg-surface-container-lowest rounded-3xl shadow-sm overflow-hidden">
+                <div class="p-md border-b border-surface-variant flex items-center justify-between bg-surface-container-lowest">
                     <h3 class="font-headline-sm text-headline-sm text-on-background flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary">table_chart</span>
                         Inventaire Détaillé
                     </h3>
-                    <button class="text-primary border border-outline-variant hover:bg-primary-container/10 transition-colors rounded px-3 py-1 flex items-center gap-1 font-label-md text-label-md" id="export-table-btn">
+                    <button class="text-primary bg-surface-container hover:bg-surface-container-high transition-colors rounded-full px-4 py-2 flex items-center gap-1 font-label-md text-label-md" id="export-table-btn">
                         <span class="material-symbols-outlined text-[18px]">file_download</span>
                         Exporter
                     </button>
@@ -106,10 +106,10 @@
     <!-- === MODAL EXPORT === -->
     <div class="fixed inset-0 z-50 flex items-center justify-center hidden" id="export-modal">
         <div class="absolute inset-0 bg-on-background/30 backdrop-blur-sm" onclick="document.getElementById('export-modal').classList.add('hidden')"></div>
-        <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+        <div class="relative bg-surface rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
             <div class="px-6 py-4 border-b border-surface-variant flex justify-between items-center bg-surface">
                 <h3 class="font-headline-sm text-headline-sm text-on-surface">Exporter l'état des stocks</h3>
-                <button class="text-outline hover:text-on-surface p-1 rounded-full hover:bg-surface-container-low transition-colors" onclick="document.getElementById('export-modal').classList.add('hidden')">
+                <button class="text-outline hover:text-on-surface p-1 rounded-full hover:bg-surface-container transition-colors" onclick="document.getElementById('export-modal').classList.add('hidden')">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
@@ -117,11 +117,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
                         <label class="block font-label-sm text-on-surface-variant mb-1">Nom du fichier</label>
-                        <input class="w-full px-4 py-2 border border-outline-variant rounded-lg focus:ring-primary focus:border-primary bg-surface" id="export-filename" type="text" value="etat_stock">
+                        <input class="w-full px-4 py-2 border border-outline-variant rounded-full focus:ring-brand focus:border-brand bg-white" id="export-filename" type="text" value="etat_stock">
                     </div>
                     <div>
                         <label class="block font-label-sm text-on-surface-variant mb-1">Exporter</label>
-                        <select class="w-full px-4 py-2 border border-outline-variant rounded-lg focus:ring-primary focus:border-primary bg-surface" id="export-type">
+                        <select class="w-full px-4 py-2 border border-outline-variant rounded-full focus:ring-brand focus:border-brand bg-white" id="export-type">
                             <option value="current">Page actuelle</option>
                             <option value="all">Toutes les pages</option>
                         </select>
@@ -143,10 +143,10 @@
                     </table>
                 </div>
                 <div class="mt-4 flex justify-end gap-3">
-                    <button id="export-csv-btn" class="bg-primary text-on-primary px-6 py-2 rounded-lg hover:bg-primary-container transition-colors flex items-center gap-2">
+                    <button id="export-csv-btn" class="bg-brand text-on-brand font-semibold px-6 py-2 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]">download</span> CSV
                     </button>
-                    <button id="export-pdf-btn" class="bg-error text-on-error px-6 py-2 rounded-lg hover:bg-error-container transition-colors flex items-center gap-2">
+                    <button id="export-pdf-btn" class="bg-primary text-on-primary px-6 py-2 rounded-full hover:bg-primary-container transition-colors flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
                     </button>
                 </div>

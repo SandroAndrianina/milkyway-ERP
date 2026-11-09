@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 stockData = data.produits || [];
                 const valeurTotale = data.valeur_totale || 0;
 
-                // ✅ Vérifier si les données financières sont présentes
+                // Vérifier si les données financières sont présentes
                 const hasFinance = stockData.length > 0 && 'prix_vente' in stockData[0];
 
                 // Masquer/afficher la carte "Valeur Totale"
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
             let html = `
                 <td class="p-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center flex-shrink-0 text-primary">
+                        <div class="w-10 h-10 rounded-xl bg-pastel-sable flex items-center justify-center flex-shrink-0 text-primary">
                             <span class="material-symbols-outlined">inventory_2</span>
                         </div>
                         <span class="font-medium text-on-background">${p.nom}</span>
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         const labels = produits.map(p => p.nom);
-        const colors = ['#084365', '#246a51', '#2a5b7e', '#ba1a1a', '#585753', '#8fd5b6', '#a4d2fb'];
+        const colors = ['#FFC001', '#F4C6C6', '#D5D0FA', '#BDEFD8', '#FFE9A8', '#111111', '#F7B7A3'];
 
         let dataValues, label, unit;
         if (currentMode === 'financier') {
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     label: label,
                     data: dataValues,
                     backgroundColor: colors.slice(0, dataValues.length),
-                    borderRadius: 4
+                    borderRadius: 12
                 }]
             },
             options: {
@@ -279,10 +279,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         let html = `<html><head><meta charset="utf-8"><style>
             body { font-family: DejaVu Sans, sans-serif; }
-            h1 { color: #084365; }
+            h1 { color: #111; }
             table { width: 100%; border-collapse: collapse; margin-top: 20px; }
             th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-            th { background-color: #f2f2f2; }
+            th { background-color: #FFE9A8; }
             .text-right { text-align: right; }
             .text-center { text-align: center; }
         </style></head><body>`;

@@ -1,83 +1,54 @@
 body {
-    background-color: #F9F6F0; /* Creamy White Base */
+    background-color: #FBF7F4;
+    font-family: 'DM Sans', sans-serif;
 }
+
 .material-symbols-outlined {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
+
 .card-shadow {
-    box-shadow: 0 4px 14px 0 rgba(8, 67, 101, 0.1);
-}
-
-/* Supprimer la flèche native de tous les selects */
-select {
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-}
-
-/* Optionnel : ajuster le padding pour compenser */
-select {body {
-    background-color: #F9F6F0; /* Creamy White Base */
-}
-.material-symbols-outlined {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
-.card-shadow {
-    box-shadow: 0 4px 14px 0 rgba(8, 67, 101, 0.1);
-}
-
-/* Supprimer la flèche native de tous les selects */
-select {
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-    padding-right: 2.5rem; /* pour éviter que le texte chevauche l'icône */
+    box-shadow: 0 6px 24px rgba(17, 17, 17, 0.06);
 }
 
 .glass-card {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 6px -1px rgba(8, 67, 101, 0.1), 0 2px 4px -1px rgba(8, 67, 101, 0.06);
+    box-shadow: 0 6px 24px rgba(17, 17, 17, 0.06);
 }
+
 .table-row-hover:hover {
-    background-color: rgba(8, 67, 101, 0.04);
+    background-color: rgba(255, 192, 1, 0.08);
 }
 
-/* Sidebar Collapse */
-#sidebar.collapsed .nav-text {
-    display: none;
-}
-#sidebar.collapsed .font-body-md {
-    display: none;
-}
-#sidebar.collapsed .px-8 {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-}
-#sidebar.collapsed .material-symbols-outlined {
-    font-size: 28px !important;
-    margin-right: 0 !important;
-}
-#sidebar.collapsed .pl-8 {
-    padding-left: 1.75rem;
-}
-#sidebar.collapsed .px-8.pt-4 .text-primary-fixed-dim {
-    display: none;
-}
-#sidebar.collapsed .section-label {
-    display: none;
+/* Supprimer la flèche native de tous les selects */
+select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding-right: 2.5rem;
 }
 
-/* Responsive : sidebar mobile/tablette en panneau superposé */
-#sidebar.mobile-open {
-    transform: translateX(0) !important;
+/* Sidebar réduite */
+#sidebar.collapsed .nav-text,
+#sidebar.collapsed .section-label,
+#sidebar.collapsed #brand-text {
+    display: none;
+}
+#sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding-right: 0.375rem;
+}
+#sidebar.collapsed .brand-wrap {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-/* Sous lg (1024px) : la sidebar ne pousse jamais le contenu, elle flotte au-dessus */
+/* Responsive : sidebar toujours à pleine largeur sous 1024px */
 @media (max-width: 1023px) {
     #sidebar {
-        width: 280px !important;
+        width: 272px !important;
     }
 }
 
@@ -87,54 +58,74 @@ select {
         grid-template-columns: 1fr;
     }
 }
-    padding-right: 2.5rem; /* pour éviter que le texte chevauche l'icône */
+
+/* ===== Transitions entre pages ===== */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: 160ms ease-out both vt-fade-out; }
+::view-transition-new(root) { animation: 260ms ease-in both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
+
+/* La sidebar reste fixe pendant que le contenu change */
+aside { view-transition-name: sidebar; }
+::view-transition-group(sidebar) { animation-duration: 0s; }
+
+/* Secours pour les navigateurs sans View Transitions */
+@supports not (view-transition-name: none) {
+    main { animation: page-in .35s ease-out both; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 }
 
-.glass-card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 6px -1px rgba(8, 67, 101, 0.1), 0 2px 4px -1px rgba(8, 67, 101, 0.06);
-}
-.table-row-hover:hover {
-    background-color: rgba(8, 67, 101, 0.04);
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root), main { animation: none !important; }
 }
 
-/* Transition pour le collapse */
-#sidebar.collapsed .nav-text {
-    display: none;
+/* ===== Écran de bienvenue ===== */
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FBF7F4;
+    animation: welcome-in .35s ease-out both;
 }
+.welcome-overlay.is-leaving {
+    animation: welcome-out .75s ease-in-out forwards;
+    pointer-events: none;
+}
+@keyframes welcome-in  { from { opacity: 0; } }
+@keyframes welcome-out { to { opacity: 0; transform: scale(1.05); filter: blur(8px); } }
 
-/* Cache les textes des liens en mode collapse */
-#sidebar.collapsed .font-body-md {
-    display: none;
+.welcome-box {
+    text-align: center;
+    animation: welcome-rise .7s cubic-bezier(.2, .8, .2, 1) both;
 }
+@keyframes welcome-rise { from { opacity: 0; transform: translateY(18px); } }
 
-#sidebar.collapsed .px-8 {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+.welcome-logo {
+    width: 150px; height: 150px;
+    margin: 0 auto 1.5rem;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 10px #FFC001, 0 18px 44px rgba(255, 192, 1, .4);
 }
+.welcome-logo img { width: 106px; height: 106px; object-fit: contain; }
 
-/* Ajustement des icônes en mode collapse */
-#sidebar.collapsed .material-symbols-outlined {
-    font-size: 28px !important;
-    margin-right: 0 !important;
+.welcome-box h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #111;
 }
-
-#sidebar.collapsed .pl-8 {
-    padding-left: 1.75rem;
+.welcome-box p {
+    margin: .4rem 0 0;
+    font-size: 1.15rem;
+    color: #6b6b6b;
 }
-
-/* Le texte "DLC" et "Écoulement" disparaissent aussi */
-#sidebar.collapsed .px-8.pt-4 .text-primary-fixed-dim {
-    display: none;
-}
-
-/* Ces règles sont déjà présentes */
-#sidebar.collapsed .nav-text {
-    display: none;
-}
-
-#sidebar.collapsed .section-label {
-    display: none;
-}
+.welcome-box p:empty { display: none; }

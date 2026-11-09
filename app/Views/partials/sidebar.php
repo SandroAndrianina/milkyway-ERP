@@ -1,174 +1,71 @@
-<!-- SideNavBar (Shared) -->
-<nav class="bg-primary dark:bg-surface-container-highest shadow-sm w-[280px] h-screen sticky left-0 top-0 flex flex-col py-lg z-50 transition-all duration-300 ease-in-out" id="sidebar">
-    
-    <!-- Bouton toggle -->
-    <button id="sidebar-toggle" class="absolute -right-3 top-6 w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center shadow-md hover:bg-primary-container transition-colors z-50">
-        <span class="material-symbols-outlined text-[18px]">chevron_left</span>
-    </button>
+<?php
+$role = session('role');
+$seg  = service('uri')->getSegment(1);
 
-    <!-- Brand Header -->
-    <div class="px-6 mb-8 flex items-center gap-4">
-        <img class="w-16 h-16 object-contain flex-shrink-0" 
-             src="/assets/images/logo-remove.png"
-             alt="Milky Way">
-        <div class="transition-opacity duration-200 whitespace-nowrap" id="brand-text">
-            <h1 class="font-headline-md text-headline-md font-bold text-on-primary leading-tight">Milky Way</h1>
-            <p class="font-label-sm text-label-sm text-primary-fixed-dim">Laiterie d'Antsirabe</p>
+// [segment, url, icône, libellé, rôles autorisés (sinon ceux de la section)]
+$sections = [
+    ['label' => 'Gestion DLC', 'roles' => ['admin'], 'items' => [
+        ['dlc', '/dlc/catalogue', 'calendar_today', 'Gestion DLC'],
+    ]],
+    ['label' => 'Écoulement', 'roles' => ['vente', 'stocks', 'admin'], 'items' => [
+        ['ventes', '/ventes', 'sell', 'Ventes', ['vente', 'admin']],
+        ['clients', '/clients', 'group', 'Clients', ['vente', 'admin']],
+        ['produits-ecoulement', '/produits-ecoulement', 'inventory_2', 'Produits', ['stocks', 'admin']],
+        ['etat-stock', '/etat-stock', 'assessment', 'État de stock'],
+        ['recapitulation', '/recapitulation', 'summarize', 'Récapitulation', ['vente', 'admin']],
+        ['stock-gestion', '/stock-gestion', 'inventory', 'Gestion de stock', ['stocks', 'admin']],
+    ]],
+    ['label' => 'Administration', 'roles' => ['admin'], 'items' => [
+        ['admin', '/admin/users', 'admin_panel_settings', 'Utilisateurs'],
+    ]],
+];
+?>
+<aside class="sticky top-0 h-screen p-4 z-50 flex-shrink-0">
+    <nav id="sidebar" class="relative bg-surface-container rounded-3xl w-[272px] h-full flex flex-col py-6 transition-all duration-300 ease-in-out">
+
+        <button id="sidebar-toggle" class="absolute -right-3 top-8 w-7 h-7 rounded-full bg-primary text-brand flex items-center justify-center shadow-md z-50">
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+        </button>
+
+        <!-- Marque -->
+        <div class="brand-wrap px-5 mb-6 flex items-center gap-3">
+            <img class="w-12 h-12 object-contain flex-shrink-0" src="/assets/images/logo-remove.png" alt="Milky Way">
+            <div class="transition-opacity duration-200 whitespace-nowrap" id="brand-text">
+                <h1 class="text-headline-sm font-bold text-primary leading-tight">Milky Way</h1>
+                <p class="text-label-sm text-on-surface-variant">Laiterie d'Antsirabe</p>
+            </div>
         </div>
-    </div>
 
-    <!-- Navigation Links -->
-    <ul class="flex flex-col flex-1 gap-1 overflow-y-auto">
+        <ul class="flex flex-col flex-1 gap-1.5 px-3 overflow-y-auto">
+            <?php foreach ($sections as $s):
+                if (!in_array($role, $s['roles'])) continue; ?>
+                <li class="px-3 pt-4 pb-1">
+                    <span class="section-label text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-bold"><?= $s['label'] ?></span>
+                </li>
+                <?php foreach ($s['items'] as $it):
+                    if (!in_array($role, $it[4] ?? $s['roles'])) continue;
+                    $active = ($seg === $it[0]); ?>
+                    <li>
+                        <a href="<?= $it[1] ?>" class="nav-link flex items-center gap-3 rounded-full p-1.5 pr-5 transition-all <?= $active ? 'font-bold text-primary' : 'text-on-surface-variant hover:bg-white/70' ?>">
+                            <span class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 <?= $active ? 'bg-primary text-brand' : 'bg-white text-primary' ?>">
+                                <span class="material-symbols-outlined"><?= $it[2] ?></span>
+                            </span>
+                            <span class="nav-text text-body-md whitespace-nowrap"><?= $it[3] ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
 
-        <?php $role = session('role'); ?>
+            <li class="flex-1"></li>
 
-        <!-- ========================= -->
-        <!-- SECTION DLC (admin only) -->
-        <!-- ========================= -->
-        <?php if ($role === 'admin'): ?>
-            <li class="px-6 pt-2 pb-1">
-                <span class="text-primary-fixed-dim text-xs uppercase tracking-wider opacity-60 font-bold section-label">Gestion DLC</span>
-            </li>
             <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'dlc'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/dlc/catalogue">
-                    <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Gestion DLC</span>
+                <a href="/logout" class="nav-link flex items-center gap-3 rounded-full p-1.5 pr-5 text-on-surface-variant hover:bg-white/70 transition-all">
+                    <span class="w-11 h-11 rounded-full bg-white flex items-center justify-center flex-shrink-0 text-primary">
+                        <span class="material-symbols-outlined">logout</span>
+                    </span>
+                    <span class="nav-text text-body-md">Déconnexion</span>
                 </a>
             </li>
-        <?php endif; ?>
-
-        <!-- ========================= -->
-        <!-- SECTION ÉCOULEMENT       -->
-        <!-- ========================= -->
-        <li class="px-6 pt-4 pb-1">
-            <span class="text-primary-fixed-dim text-xs uppercase tracking-wider opacity-60 font-bold section-label">Écoulement</span>
-        </li>
-
-        <!-- Ventes (vente + admin) -->
-        <?php if (in_array($role, ['vente', 'admin'])): ?>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'ventes'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/ventes">
-                    <span class="material-symbols-outlined" data-icon="sell">sell</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Ventes</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- Clients (vente + admin) -->
-        <?php if (in_array($role, ['vente', 'admin'])): ?>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'clients'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/clients">
-                    <span class="material-symbols-outlined" data-icon="group">group</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Clients</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- Produits (stocks + admin) -->
-        <?php if (in_array($role, ['stocks', 'admin'])): ?>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'produits-ecoulement'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/produits-ecoulement">
-                    <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Produits</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- ❌ Lien "Mouvements de Stock" supprimé ici -->
-
-        <!-- État de Stock Actuel (toujours visible) -->
-        <li>
-            <?php 
-                $currentUri = service('uri')->getSegment(1);
-                $isActive = ($currentUri === 'etat-stock'); 
-            ?>
-            <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-               href="/etat-stock">
-                <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
-                <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">État de Stock Actuel</span>
-            </a>
-        </li>
-
-        <!-- Récapitulation (vente + admin) -->
-        <?php if (in_array($role, ['vente', 'admin'])): ?>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'recapitulation'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/recapitulation">
-                    <span class="material-symbols-outlined" data-icon="summarize">summarize</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Récapitulation</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- Gestion de stock (stocks + admin) -->
-        <?php if (in_array($role, ['stocks', 'admin'])): ?>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'stock-gestion'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/stock-gestion">
-                    <span class="material-symbols-outlined" data-icon="inventory">inventory</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Gestion de stock</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- ========================= -->
-        <!-- SECTION ADMIN             -->
-        <!-- ========================= -->
-        <?php if ($role === 'admin'): ?>
-            <li class="px-6 pt-4 pb-1">
-                <span class="text-primary-fixed-dim text-xs uppercase tracking-wider opacity-60 font-bold section-label">Administration</span>
-            </li>
-            <li>
-                <?php 
-                    $currentUri = service('uri')->getSegment(1);
-                    $isActive = ($currentUri === 'admin'); 
-                ?>
-                <a class="nav-link flex items-center gap-4 <?= $isActive ? 'bg-surface-container-lowest text-primary font-bold rounded-l-full ml-4 pl-4 py-3 shadow-sm' : 'text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 hover:bg-primary-container/20' ?> transition-all cursor-pointer" 
-                   href="/admin/users">
-                    <span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
-                    <span class="font-body-md text-body-md nav-text <?= $isActive ? 'font-bold' : '' ?>">Gestion utilisateurs</span>
-                </a>
-            </li>
-        <?php endif; ?>
-
-        <!-- Espacement -->
-        <li class="flex-1"></li>
-
-        <!-- Déconnexion -->
-        <li>
-            <a class="nav-link flex items-center gap-4 text-primary-fixed-dim opacity-70 hover:opacity-100 px-6 py-3 transition-all hover:bg-primary-container/20 cursor-pointer" 
-               href="/logout">
-                <span class="material-symbols-outlined" data-icon="logout">logout</span>
-                <span class="font-body-md text-body-md nav-text">Déconnexion</span>
-            </a>
-        </li>
-    </ul>
-</nav>
+        </ul>
+    </nav>
+</aside>
